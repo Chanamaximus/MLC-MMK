@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ММК — Спробувати!</title>
+    <style>
+        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', sans-serif; padding: 40px; display: flex; flex-direction: column; align-items: center; margin: 0; }
+        .container { max-width: 850px; width: 100%; border: 2px solid #30363d; padding: 35px; border-radius: 15px; background-color: #161b22; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .back-link { color: #58a6ff; text-decoration: none; margin-bottom: 25px; align-self: flex-start; font-weight: bold; }
+        h1 { color: #ffa657; margin-top: 0; }
+        input { width: 90%; padding: 15px; margin: 20px 0; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: #7ee787; font-family: 'Courier New', monospace; font-size: 1.4em; text-align: center; outline: none; }
+        .result-box, .other-item { background: #000; padding: 30px; border-radius: 12px; border: 2px solid #58a6ff; min-height: 80px; display: flex; justify-content: center; align-items: center; font-family: 'Courier New', monospace; font-size: 2em; color: #7ee787; word-break: break-all; margin-bottom: 15px; }
+        .infinity { vertical-align: super; font-size: 0.8em; color: #ff7b72; font-weight: bold; }
+        #others-container { margin-top: 40px; display: none; text-align: left; border-top: 2px dashed #30363d; padding-top: 30px; width: 100%; }
+        .others-title { color: #ffa657; font-size: 1.5em; margin-bottom: 20px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <a href="wln1.html" class="back-link">← Назад</a>
+    <div class="container">
+        <h1>ММК: Спробувати!</h1>
+        <p>Введіть число (наприклад, <b>200000000000000000000000000000</b>):</p>
+        
+        <input type="text" id="userInput" placeholder="200000000000000000000000000000" oninput="convertMMK()">
+        
+        <div class="result-box" id="result">...</div>
+        <div id="others-container">
+            <div class="others-title">Інші Варіанти:</div>
+            <div id="others-list"></div>
+        </div>
+    </div>
+
+    <script>
+        function applyMMK(text) {
+            const superscripts = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+            let str = text.trim();
+            let result = "";
+            let i = 0;
+
+            while (i < str.length) {
+                let matched = false;
+
+                // Перевіряємо патерни від 1 до половини довжини рядка
+                for (let len = 1; len <= Math.floor(str.length / 2); len++) {
+                    if (i + len * 2 > str.length) continue;
+
+                    let sub = str.substring(i, i + len);
+                    let count = 1;
+
+                    while (i + len * (count + 1) <= str.length && str.substring(i + len * count, i + len * (count + 1)) === sub) {
+                        count++;
+                    }
+
+                    if (count > 1) {
+                        let nStr = count.toString().split('').map(d => superscripts[d] || d).join('');
+                        result += `[${sub}${nStr}]`;
+                        i += len * count;
+                        matched = true;
+                        break;
+                    }
+                }
+
+                if (!matched) {
+                    result += str[i];
+                    i++;
+                }
+            }
+            return result;
+        }
+
+        function convertMMK() {
+            let rawInput = document.getElementById('userInput').value;
+            let resultBox = document.getElementById('result');
+            let othersContainer = document.getElementById('others-container');
+            let othersList = document.getElementById('others-list');
+
+            if (rawInput.trim() === "") { 
+                resultBox.innerHTML = "..."; 
+                othersContainer.style.display = "none"; 
+                return; 
+            }
+
+            let results = [];
+            let inputLower = rawInput.toLowerCase();
+
+            // Перевіряємо, чи взагалі є в тексті сторонні літери (крім цифр, знаку нескінченності інф та пробілів)
+            let cleanCheck = inputLower.replace("inf", "").replace(/\s/g, "");
+            let hasExtraLetters = /[a-zа-яёіїєґ]/i.test(cleanCheck);
+
+            if (hasExtraLetters) {
+                // Якщо є літери — це помилка! Але ми готуємо "сирий" результат для кліку
+                let oldResult = "";
+                
+                if (inputLower.includes("inf")) {
+                    // Сира логіка для варіантів з INF
+                    let rawClean = inputLower.replace("inf", "").trim();
+                    oldResult = `[${rawClean}<span class="infinity">∞</span>]`;
+                    if (rawClean.length % 2 === 0) {
+                        let half = rawClean.length / 2;
+                        let f = rawClean.substring(0, half);
+                        let s = rawClean.substring(half);
+                        if (f === s) oldResult = `${f}[${s}<span class="infinity">∞</span>]`;
+                    }
+                } else {
+                    // Сира логіка для тексту без INF (просто пропускаємо літери через applyMMK як ти хотів)
+                    oldResult = applyMMK(rawInput.trim());
+                }
+
+                // Екрануємо одинарні лапки для безпечного збереження в HTML-атрибуті
+                let safeOldResult = oldResult.replace(/'/g, "&apos;");
+
+                results.push(`<span class="error-trigger" 
+                                    style="color: red; text-decoration: none; cursor: pointer; font-weight: bold; user-select: none;" 
+                                    data-raw='${safeOldResult}' 
+                                    data-state="error" 
+                                    onclick="toggleError(this)">ERROR 404</span>`);
+            } 
+            // 1. Якщо є ПРОБІЛ і INF (чистий варіант)
+            else if (rawInput.includes(" ") && inputLower.includes("inf")) {
+                let parts = inputLower.split(" ");
+                let before = applyMMK(parts[0]); 
+                let after = parts[1].replace("inf", "");
+                results.push(`${before}[${after}<span class="infinity">∞</span>]`);
+            } 
+            // 2. Якщо тільки чистий INF
+            else if (inputLower.includes("inf")) {
+                let rawClean = inputLower.replace("inf", "").trim();
+                let mainResult = `[${rawClean}<span class="infinity">∞</span>]`;
+                results.push(mainResult);
+                
+                if (rawClean.length % 2 === 0) {
+                    let half = rawClean.length / 2;
+                    let f = rawClean.substring(0, half);
+                    let s = rawClean.substring(half);
+                    if (f === s) results.push(`${f}[${s}<span class="infinity">∞</span>]`);
+                }
+            } 
+            // 3. Звичайне чисте число
+            else if (/^\d+$/.test(rawInput.trim().replace(/\s/g, ""))) {
+                results.push(applyMMK(rawInput.trim()));
+            } else {
+                resultBox.innerHTML = "ERROR";
+                othersContainer.style.display = "none";
+                return;
+            }
+
+            resultBox.innerHTML = results[0];
+
+            if (results.length > 1) {
+                othersContainer.style.display = "block";
+                othersList.innerHTML = "";
+                for (let i = 1; i < results.length; i++) {
+                    othersList.innerHTML += `<div class="other-item">${results[i]}</div>`;
+                }
+            } else {
+                othersContainer.style.display = "none";
+            }
+        }
+
+        function toggleError(element) {
+            let rawResult = element.getAttribute("data-raw");
+            let state = element.getAttribute("data-state");
+
+            if (state === "error") {
+                element.innerHTML = rawResult;
+                element.setAttribute("data-state", "result");
+            } else {
+                element.innerHTML = "ERROR 404";
+                element.setAttribute("data-state", "error");
+            }
+        }
+    </script>
+</body>
+</html>

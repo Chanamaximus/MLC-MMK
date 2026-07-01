@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ММК — My Language of Code</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+            position: relative;
+            height: 100vh; /* Фіксуємо висоту рівно під розмір екрана */
+            overflow: hidden; /* 🌟 ОЦЕЙ РЯДОК ПРИБЕРЕ ЛІНІЮ СПРАВА */
+            box-sizing: border-box;
+        }
+        h1 { 
+            color: #58a6ff; 
+            margin-bottom: 30px; 
+            font-size: 2.5em; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            user-select: none;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 900px;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.6;
+        }
+
+        .card {
+            background-color: #161b22;
+            border: 2px solid #30363d;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            color: inherit;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .card-soon {
+            grid-column: span 2;
+            justify-self: center;
+            max-width: 437px;
+        }
+
+        .card h2 { margin: 15px 0; color: #ffa657; font-size: 1.6em; }
+        .card p { color: #8b949e; font-size: 1em; line-height: 1.5; }
+        .icon { font-size: 50px; color: #58a6ff; margin-bottom: 10px; }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .win-error-box {
+            background: #f0f0f0;
+            border: 1px solid #005a9e;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 380px;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+            color: #000;
+        }
+
+        .win-error-header {
+            background: linear-gradient(to right, #1883d7, #6bb2e6);
+            color: white;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .win-error-body {
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: #f0f0f0;
+        }
+
+        .win-error-icon {
+            background: #e81123;
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .win-error-text {
+            font-size: 13px;
+            line-height: 1.4;
+            word-break: break-all;
+            padding-top: 4px;
+        }
+
+        .win-error-footer {
+            background: #f0f0f0;
+            padding: 12px;
+            text-align: center;
+            border-top: 1px solid #dfdfdf;
+        }
+
+        .win-ok-btn {
+            background: #e1e1e1;
+            border: 1px solid #adadad;
+            color: #000;
+            padding: 6px 30px;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .win-ok-btn:hover {
+            background: #e5f1fb;
+            border-color: #0078d7;
+        }
+
+        .win-ok-btn:active {
+            background: #cce4f7;
+            border-color: #005499;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ММК: Головна</h1>
+
+    <div class="grid-container">
+        <div class="card">
+            <div class="icon">∞</div>
+            <h2>Запис Довгих Чисел</h2>
+            <p>Специфікація та правила стиснення нулів 2[0³⁰] і нескінченних періодів.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon"><b>+</b><b>−</b></div>
+            <h2>Калькулятор ММК</h2>
+            <p>Обчислення великих значень з автоматичним виведенням результату у форматі ММК.</p>
+        </div>
+
+        <div class="card card-soon">
+            <div class="icon">🔒</div>
+            <h2>Продовження Скоро!</h2>
+            <p>Нові модулі та розширення мови ММК знаходяться в розробці.</p>
+        </div>
+    </div>
+
+    <!-- МОВА СИСТЕМНОЇ ПОМИЛКИ БЕЗ КНОПКИ Х -->
+    <div class="overlay">
+        <div class="win-error-box">
+            <div class="win-error-header">
+                <span>Error</span>
+            </div>
+            <div class="win-error-body">
+                <div class="win-error-icon">✕</div>
+                <div class="win-error-text">
+                    File "﷽𒈙.html" wasn't found.
+                </div>
+            </div>
+            <div class="win-error-footer">
+                <button class="win-ok-btn" onclick="location.href='index.html'">OK</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ММК — Запис Довгих Чисел</title>
+    <style>
+        body { 
+            background-color: #0d1117; 
+            color: #c9d1d9; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding: 40px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            margin: 0;
+        }
+        .container { 
+            max-width: 850px; 
+            width: 100%;
+            border: 2px solid #30363d; 
+            padding: 30px; 
+            border-radius: 15px; 
+            background-color: #161b22; 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        .back-link { 
+            color: #58a6ff; 
+            text-decoration: none; 
+            margin-bottom: 20px; 
+            align-self: flex-start;
+        }
+        .back-link:hover { color: #ffa657; }
+        
+        h1 { color: #ffa657; border-bottom: 2px solid #30363d; padding-bottom: 15px; margin-top: 0; }
+        
+        .example-label { color: #8b949e; font-style: italic; margin-bottom: 5px; display: block; }
+
+        .code-block { 
+            background-color: #000; 
+            color: #7ee787; 
+            padding: 20px; 
+            border-left: 5px solid #58a6ff; 
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 10px 0 25px 0;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        
+        .infinity { 
+            vertical-align: super; 
+            font-size: 0.7em; 
+            color: #ff7b72; 
+            font-weight: bold; 
+        }
+        
+        ul { list-style: none; padding: 0; }
+        li { 
+            background: #1c2128; 
+            margin: 10px 0; 
+            padding: 15px; 
+            border-radius: 8px; 
+            border: 1px solid #30363d;
+        }
+        b { color: #58a6ff; }
+        code { background: #000; padding: 2px 6px; border-radius: 4px; color: #d2a8ff; }
+        
+        .note {
+            font-size: 0.9em;
+            color: #8b949e;
+            margin-top: 10px;
+            padding-left: 20px;
+            border-left: 2px solid #444;
+        }
+
+        .try-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #238636;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .try-button:hover { background-color: #2ea043; }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Повернутися до вибору розділів</a>
+
+    <div class="container">
+        <h1>Специфікація: Запис Довгих Чисел (WLN)</h1>
+        
+        <p>Цей підрозділ мови <b>ММК</b> описує правила для візуального скорочення числових даних.</p>
+
+        <span class="example-label">Наприклад:</span>
+        <div class="code-block">
+            23 * x = 2003 <br>
+            x = 87,[0869565217391304347826<span class="infinity">∞</span>]
+        </div>
+
+        <h3>Правила синтаксису:</h3>
+        <ul>
+            <li><b>1. Стиснення нулів:</b> <code>2[0³⁰]</code> — число з 30 нулями.</li>
+            <li><b>2. Квадратні дужки:</b> <code>[...]</code> — блок цифр, що повторюється.</li>
+            <li>
+                <b>3. Маркер ∞:</b> Обов'язковий символ нескінченності над дужками.
+                <div class="note">
+                    Примітка: щоб в меню "Спробувати!" можна було написати безкінечність, потрібно додати <b>inf</b> після цифр які мають повторюватися безкінечно.
+                </div>
+            </li>
+        </ul>
+
+        <a href="wln_try.html" class="try-button">Спробувати!</a>
+    </div>
+
+</body>
+</html>

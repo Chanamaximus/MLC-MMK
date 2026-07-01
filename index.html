@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ММК — My Language of Code</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+        }
+        h1 { 
+            color: #58a6ff; 
+            margin-bottom: 30px; 
+            font-size: 2.5em; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        /* Повертаємо класичний великий Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Тільки 2 рівні колонки */
+            gap: 25px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .card {
+            background-color: #161b22;
+            border: 2px solid #30363d;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            width: 100%; /* Картки знову розтягуються на всю ширину колонки */
+            box-sizing: border-box;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #58a6ff;
+            background-color: #1c2128;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* 🌟 МАГІЯ ТУТ: Третя картка займає 2 колонки, але стискається до центру */
+        .card-soon {
+            grid-column: span 2; /* Розтягуємо на обидва стовпчики */
+            justify-self: center; /* Зсуваємо саму картку в центр */
+            max-width: 437px; /* Робимо її за розміром точно як перші дві */
+        }
+
+        .card-soon:hover {
+            border-color: #8b949e;
+            background-color: #21262d;
+            box-shadow: 0 8px 20px rgba(139, 148, 158, 0.2);
+        }
+
+        .card h2 { 
+            margin: 15px 0; 
+            color: #ffa657; 
+            font-size: 1.6em; 
+        }
+
+        .card p { 
+            color: #8b949e; 
+            font-size: 1em; 
+            line-height: 1.5; 
+        }
+
+        .icon {
+            font-size: 50px;
+            color: #58a6ff;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .card-soon:hover .icon {
+            color: #8b949e;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #238636;
+            color: white;
+            font-size: 0.7em;
+            padding: 2px 8px;
+            border-radius: 10px;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ММК: Головна</h1>
+
+    <div class="grid-container">
+        
+        <!-- Картка 1: Запис Довгих Чисел -->
+        <a href="wln1.html" class="card">
+            <div class="icon">∞</div>
+            <h2>Запис Довгих Чисел</h2>
+            <p>Специфікація та правила стиснення нулів 2[0³⁰] і нескінченних періодів.</p>
+        </a>
+
+        <!-- Картка 2: Калькулятор ММК -->
+        <a href="CalMLC1.html" class="card">
+            <div class="icon"><b>+</b><b>−</b></div>
+            <h2>Калькулятор ММК</h2>
+            <p>Обчислення великих значень з автоматичним виведенням результату у форматі ММК.</p>
+        </a>
+
+        <!-- Картка 3: Продовження Скоро -->
+        <a href="Unknown.html" class="card card-soon">
+            <div class="icon">🔒</div>
+            <h2>Продовження Скоро!</h2>
+            <p>Нові модулі та розширення мови ММК знаходяться в розробці.</p>
+        </a>
+
+    </div>
+
+</body>
+</html>
